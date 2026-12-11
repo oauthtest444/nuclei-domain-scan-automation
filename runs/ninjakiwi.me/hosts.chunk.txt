@@ -1,0 +1,9 @@
+https://chat-admin.ninjakiwi.me
+https://data.ninjakiwi.me
+https://fightland-minisite-staging.ninjakiwi.me
+https://grafana.ninjakiwi.me
+https://haiku.ninjakiwi.me
+https://mynk-dash.ninjakiwi.me
+https://ninjakiwi.me
+https://rancher-agent.ninjakiwi.me
+https://rancher.ninjakiwi.me

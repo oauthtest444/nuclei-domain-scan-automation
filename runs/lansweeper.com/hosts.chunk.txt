@@ -1,0 +1,9 @@
+https://www.labvpn.lansweeper.com
+https://www.lansweeper.com
+https://www.lsagentrelay.lansweeper.com
+https://www.lsagentrelayacc.lansweeper.com
+https://www.nps.lansweeper.com
+https://www.productapi.lansweeper.com
+https://www.scep01.lansweeper.com
+https://www.scep02.lansweeper.com
+https://www.update.lansweeper.com
