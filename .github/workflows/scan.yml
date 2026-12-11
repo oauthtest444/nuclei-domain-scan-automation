@@ -171,7 +171,7 @@ jobs:
           BRANCH: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          if [ ! -f state/.restart ]; then
+          if [ ! -s state/.restart ]; then
             echo "No restart requested."
             exit 0
           fi
