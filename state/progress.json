@@ -14079,7 +14079,13 @@
     "status": "pending"
   },
   "elvetino.ch": {
-    "status": "pending"
+    "findings": 0,
+    "finished": 1796996184,
+    "scanned": 30,
+    "started": 1796995962,
+    "status": "done",
+    "subdomains": 30,
+    "updated": 1796996184
   },
   "email.capital": {
     "status": "pending"
@@ -35211,7 +35217,12 @@
     "status": "pending"
   },
   "ripe.net": {
-    "status": "pending"
+    "findings": 0,
+    "scanned": 2250,
+    "started": 1796996432,
+    "status": "partial",
+    "subdomains": 8623,
+    "updated": 1797005708
   },
   "ripple.com": {
     "status": "pending"
@@ -35830,14 +35841,21 @@
   },
   "sbb.ch": {
     "findings": 0,
-    "scanned": 2700,
-    "started": 1796980562,
-    "status": "partial",
+    "finished": 1796995960,
+    "scanned": 7551,
+    "started": 1796985455,
+    "status": "done",
     "subdomains": 7551,
-    "updated": 1796985316
+    "updated": 1796995960
   },
   "sbbcargo.com": {
-    "status": "pending"
+    "findings": 0,
+    "finished": 1796996415,
+    "scanned": 83,
+    "started": 1796996186,
+    "status": "done",
+    "subdomains": 83,
+    "updated": 1796996415
   },
   "sbc-nms.ch": {
     "status": "pending"
@@ -41060,7 +41078,13 @@
     "status": "pending"
   },
   "transsicura.ch": {
-    "status": "pending"
+    "findings": 0,
+    "finished": 1796996430,
+    "scanned": 11,
+    "started": 1796996417,
+    "status": "done",
+    "subdomains": 11,
+    "updated": 1796996430
   },
   "transunion.ca": {
     "status": "pending"

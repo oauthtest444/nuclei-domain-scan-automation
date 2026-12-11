@@ -1,6 +1,6 @@
 # Nuclei scan summary
 
-Updated: 2026-12-11T10:37:07Z
+Updated: 2026-12-11T16:27:35Z
 
 | Domain | Subdomains | Scanned | Findings | Status |
 |---|---|---|---|---|
@@ -38,11 +38,11 @@ Updated: 2026-12-11T10:37:07Z
 | nube.tech | 1852 | 1852 | 0 | done |
 | mathem.se | 51 | 51 | 0 | done |
 | swisspass.ch | 96 | 96 | 0 | done |
-| sbb.ch | 7551 | 2700 | 0 | partial |
-| elvetino.ch | - | 0 | 0 | pending |
-| sbbcargo.com | - | 0 | 0 | pending |
-| transsicura.ch | - | 0 | 0 | pending |
-| ripe.net | - | 0 | 0 | pending |
+| sbb.ch | 7551 | 7551 | 0 | done |
+| elvetino.ch | 30 | 30 | 0 | done |
+| sbbcargo.com | 83 | 83 | 0 | done |
+| transsicura.ch | 11 | 11 | 0 | done |
+| ripe.net | 8623 | 2250 | 0 | partial |
 | github.com | - | 0 | 0 | pending |
 | monzo.com | - | 0 | 0 | pending |
 | monzo.me | - | 0 | 0 | pending |
@@ -15148,4 +15148,4 @@ Updated: 2026-12-11T10:37:07Z
 | vfsai.com | - | 0 | 0 | pending |
 
 **Total findings:** 0
-**Domains pending:** 15108
+**Domains pending:** 15104
