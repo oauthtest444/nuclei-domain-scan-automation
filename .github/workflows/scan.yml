@@ -3,6 +3,14 @@ name: Nuclei Domain Scan
 on:
   workflow_dispatch:
     inputs:
+      target:
+        description: "Optional single domain for this run only (e.g. abc.com)"
+        required: false
+        type: string
+      dry_run:
+        description: "Enumerate subdomains only, do not send nuclei requests"
+        type: boolean
+        default: false
       reset:
         description: "Wipe state/ and runs/ and start over"
         type: boolean
@@ -32,6 +40,8 @@ jobs:
       NUCLEI_CONCURRENCY: "25"
       NUCLEI_RATE_LIMIT: "100"
       GIT_PUSH: "1"
+      TARGETS_FILE: ${{ (github.event_name == 'workflow_dispatch' && inputs.target != '') && '/tmp/manual-targets.txt' || 'targets.txt' }}
+      DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
 
     steps:
       - name: Checkout repository
@@ -47,11 +57,21 @@ jobs:
           mkdir -p state runs
           echo "State reset."
 
+      - name: Prepare one-off target
+        if: github.event_name == 'workflow_dispatch' && inputs.target != ''
+        env:
+          TARGET_INPUT: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$TARGET_INPUT" > /tmp/manual-targets.txt
+          echo "One-off target: $TARGET_INPUT"
+          echo "Committed targets.txt is left untouched."
+
       - name: Show pending targets
         run: |
           set -euo pipefail
           echo "Targets in targets.txt:"
-          grep -vE '^\s*(#|$)' targets.txt || echo "(none)"
+          grep -vE '^\s*(#|$)' "$TARGETS_FILE" || echo "(none)"
           echo "---"
           if [ -f state/progress.json ]; then
             python3 - <<'PY'
