@@ -1,0 +1,205 @@
+name: Nuclei Domain Scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: "Wipe state/ and runs/ and start over"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 */6 * * *"
+  push:
+    paths:
+      - "targets.txt"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: nuclei-domain-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    env:
+      RUN_BUDGET_SECONDS: "21000"   # 5h50m of scanning inside a 6h job cap
+      NUCLEI_CHUNK: "150"
+      NUCLEI_CONCURRENCY: "25"
+      NUCLEI_RATE_LIMIT: "100"
+      GIT_PUSH: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Optional reset
+        if: github.event_name == 'workflow_dispatch' && inputs.reset
+        run: |
+          set -euo pipefail
+          rm -rf state runs
+          mkdir -p state runs
+          echo "State reset."
+
+      - name: Show pending targets
+        run: |
+          set -euo pipefail
+          echo "Targets in targets.txt:"
+          grep -vE '^\s*(#|$)' targets.txt || echo "(none)"
+          echo "---"
+          if [ -f state/progress.json ]; then
+            python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("state/progress.json")
+          data = json.loads(p.read_text())
+          done = [k for k, v in data.items() if v.get("status") == "done"]
+          print(f"completed domains: {len(done)}")
+          for k in done[:20]:
+              print("  -", k)
+          PY
+          fi
+
+      - name: Restore cached nuclei binary
+        id: nuclei-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/bin/nuclei
+          key: nuclei-${{ runner.os }}-v1
+
+      - name: Install nuclei
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          if [ -x "$HOME/.local/bin/nuclei" ] && "$HOME/.local/bin/nuclei" -version >/dev/null 2>&1; then
+            echo "Using cached nuclei."
+          else
+            VERSION="$(curl -fsSL https://api.github.com/repos/projectdiscovery/nuclei/releases/latest | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')"
+            echo "Installing nuclei ${VERSION}"
+            curl -fsSL -o /tmp/nuclei.zip "https://github.com/projectdiscovery/nuclei/releases/download/${VERSION}/nuclei_${VERSION#v}_linux_amd64.zip"
+            unzip -o -q /tmp/nuclei.zip -d "$HOME/.local/bin" nuclei
+            chmod +x "$HOME/.local/bin/nuclei"
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/nuclei" -version
+
+      - name: Validate template
+        run: |
+          set -euo pipefail
+          nuclei -validate -t templates/CVE-2026-142748.yaml
+
+      - name: Run scan
+        id: scan
+        timeout-minutes: 355
+        run: |
+          set -euo pipefail
+          python3 tools/scan.py
+
+      - name: Commit results
+        if: always()
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state runs
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "scan: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          git pull --rebase --autostash origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
+
+      - name: Upload results artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuclei-results-${{ github.run_id }}
+          path: |
+            runs/
+            state/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Report findings
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ -s runs/VULNERABLE.txt ]; then
+            echo "### Vulnerable hosts" >> "$GITHUB_STEP_SUMMARY"
+            sed 's/^/- /' runs/VULNERABLE.txt >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::$(wc -l < runs/VULNERABLE.txt) vulnerable host(s) found"
+          else
+            echo "No vulnerable hosts recorded." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f runs/summary.md ]; then
+            cat runs/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Trigger next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ ! -f state/.restart ]; then
+            echo "No restart requested."
+            exit 0
+          fi
+          echo "Unfinished domains:"
+          cat state/.restart
+          gh workflow run scan.yml --repo "$GH_REPO" --ref "$BRANCH"
+          echo "Dispatched the next run."
+
+      - name: Notify Discord
+        if: always()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.request
+
+          webhook = os.environ.get("DISCORD_WEBHOOK_URL", "")
+          if not webhook:
+              print("DISCORD_WEBHOOK_URL not set; skipping notification.")
+              raise SystemExit(0)
+
+          path = pathlib.Path("runs/VULNERABLE.txt")
+          hits = [l.strip() for l in path.read_text(errors="ignore").splitlines() if l.strip()] if path.is_file() else []
+          if not hits:
+              print("No findings; skipping notification.")
+              raise SystemExit(0)
+
+          body = json.dumps({
+              "content": (
+                  "**CVE-2026-142748 hit(s)**\n"
+                  f"Repository: {os.environ.get('GITHUB_REPOSITORY', '')}\n"
+                  f"Run: {os.environ.get('RUN_URL', '')}\n"
+                  + "\n".join(f"- {h[:250]}" for h in hits[:10])
+              )[:1900],
+              "allowed_mentions": {"parse": []},
+          }).encode()
+
+          req = urllib.request.Request(
+              os.environ["DISCORD_WEBHOOK_URL"],
+              data=body,
+              headers={"Content-Type": "application/json", "User-Agent": "nuclei-scan/1.0"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print(f"Discord notification sent: HTTP {r.status}")
+          except Exception as exc:
+              print(f"Discord notification failed: {type(exc).__name__}")
+          PY
