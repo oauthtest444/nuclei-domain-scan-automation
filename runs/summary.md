@@ -1,6 +1,6 @@
 # Nuclei scan summary
 
-Updated: 2026-12-11T16:27:35Z
+Updated: 2026-12-11T22:17:38Z
 
 | Domain | Subdomains | Scanned | Findings | Status |
 |---|---|---|---|---|
@@ -42,8 +42,8 @@ Updated: 2026-12-11T16:27:35Z
 | elvetino.ch | 30 | 30 | 0 | done |
 | sbbcargo.com | 83 | 83 | 0 | done |
 | transsicura.ch | 11 | 11 | 0 | done |
-| ripe.net | 8623 | 2250 | 0 | partial |
-| github.com | - | 0 | 0 | pending |
+| ripe.net | 8623 | 8623 | 0 | done |
+| github.com | 52525 | 19650 | 0 | partial |
 | monzo.com | - | 0 | 0 | pending |
 | monzo.me | - | 0 | 0 | pending |
 | prod-ffs.io | - | 0 | 0 | pending |
@@ -15148,4 +15148,4 @@ Updated: 2026-12-11T16:27:35Z
 | vfsai.com | - | 0 | 0 | pending |
 
 **Total findings:** 0
-**Domains pending:** 15104
+**Domains pending:** 15103

@@ -17349,7 +17349,12 @@
     "status": "pending"
   },
   "github.com": {
-    "status": "pending"
+    "findings": 0,
+    "scanned": 19650,
+    "started": 1797024650,
+    "status": "partial",
+    "subdomains": 52525,
+    "updated": 1797027458
   },
   "github.fr": {
     "status": "pending"
@@ -35218,11 +35223,12 @@
   },
   "ripe.net": {
     "findings": 0,
-    "scanned": 2250,
-    "started": 1796996432,
-    "status": "partial",
+    "finished": 1797024648,
+    "scanned": 8623,
+    "started": 1797006480,
+    "status": "done",
     "subdomains": 8623,
-    "updated": 1797005708
+    "updated": 1797024648
   },
   "ripple.com": {
     "status": "pending"
