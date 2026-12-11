@@ -1,6 +1,1 @@
-# One domain per line, comments allowed with '#'.
-# Only add domains you are authorized to test.
-#
-# Example:
-# abc.com
-# xyz.com
+infini-acache2.com
