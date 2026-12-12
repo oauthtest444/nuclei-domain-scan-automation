@@ -1,6 +1,6 @@
 # Nuclei scan summary
 
-Updated: 2026-12-11T22:17:38Z
+Updated: 2026-12-12T04:08:07Z
 
 | Domain | Subdomains | Scanned | Findings | Status |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ Updated: 2026-12-11T22:17:38Z
 | sbbcargo.com | 83 | 83 | 0 | done |
 | transsicura.ch | 11 | 11 | 0 | done |
 | ripe.net | 8623 | 8623 | 0 | done |
-| github.com | 52525 | 19650 | 0 | partial |
+| github.com | 52525 | 35400 | 0 | partial |
 | monzo.com | - | 0 | 0 | pending |
 | monzo.me | - | 0 | 0 | pending |
 | prod-ffs.io | - | 0 | 0 | pending |
