@@ -17350,11 +17350,11 @@
   },
   "github.com": {
     "findings": 0,
-    "scanned": 35400,
-    "started": 1797027487,
+    "scanned": 50700,
+    "started": 1797048513,
     "status": "partial",
     "subdomains": 52525,
-    "updated": 1797048421
+    "updated": 1797069387
   },
   "github.fr": {
     "status": "pending"
