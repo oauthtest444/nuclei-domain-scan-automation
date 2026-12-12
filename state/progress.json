@@ -8310,8 +8310,8 @@
     "status": "pending"
   },
   "co.uk": {
-    "error": "RuntimeError: crt.name lookup failed for co.uk: HTTP Error 400: Bad Request",
-    "started": 1797073773,
+    "error": "RuntimeError: crt.name lookup failed for co.uk: HTTP Error 429: Too Many Requests",
+    "started": 1797073855,
     "status": "error"
   },
   "co.za": {
