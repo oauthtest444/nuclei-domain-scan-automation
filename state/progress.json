@@ -8310,7 +8310,9 @@
     "status": "pending"
   },
   "co.uk": {
-    "status": "pending"
+    "error": "RuntimeError: crt.name lookup failed for co.uk: HTTP Error 400: Bad Request",
+    "started": 1797070231,
+    "status": "error"
   },
   "co.za": {
     "status": "pending"
@@ -17350,11 +17352,12 @@
   },
   "github.com": {
     "findings": 0,
-    "scanned": 50700,
-    "started": 1797048513,
-    "status": "partial",
+    "finished": 1797069765,
+    "scanned": 52525,
+    "started": 1797069536,
+    "status": "done",
     "subdomains": 52525,
-    "updated": 1797069387
+    "updated": 1797069765
   },
   "github.fr": {
     "status": "pending"
@@ -26912,10 +26915,22 @@
     "status": "pending"
   },
   "monzo.com": {
-    "status": "pending"
+    "findings": 0,
+    "finished": 1797069999,
+    "scanned": 139,
+    "started": 1797069767,
+    "status": "done",
+    "subdomains": 139,
+    "updated": 1797069999
   },
   "monzo.me": {
-    "status": "pending"
+    "findings": 0,
+    "finished": 1797070005,
+    "scanned": 10,
+    "started": 1797070001,
+    "status": "done",
+    "subdomains": 10,
+    "updated": 1797070005
   },
   "mooch.rip": {
     "status": "pending"
@@ -32759,7 +32774,13 @@
     "status": "pending"
   },
   "prod-ffs.io": {
-    "status": "pending"
+    "findings": 0,
+    "finished": 1797070229,
+    "scanned": 23,
+    "started": 1797070007,
+    "status": "done",
+    "subdomains": 23,
+    "updated": 1797070229
   },
   "prod-gw.one": {
     "status": "pending"

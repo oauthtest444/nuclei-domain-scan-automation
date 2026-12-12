@@ -1,6 +1,6 @@
 # Nuclei scan summary
 
-Updated: 2026-12-12T09:58:33Z
+Updated: 2026-12-12T10:11:32Z
 
 | Domain | Subdomains | Scanned | Findings | Status |
 |---|---|---|---|---|
@@ -43,11 +43,11 @@ Updated: 2026-12-12T09:58:33Z
 | sbbcargo.com | 83 | 83 | 0 | done |
 | transsicura.ch | 11 | 11 | 0 | done |
 | ripe.net | 8623 | 8623 | 0 | done |
-| github.com | 52525 | 50700 | 0 | partial |
-| monzo.com | - | 0 | 0 | pending |
-| monzo.me | - | 0 | 0 | pending |
-| prod-ffs.io | - | 0 | 0 | pending |
-| co.uk | - | 0 | 0 | pending |
+| github.com | 52525 | 52525 | 0 | done |
+| monzo.com | 139 | 139 | 0 | done |
+| monzo.me | 10 | 10 | 0 | done |
+| prod-ffs.io | 23 | 23 | 0 | done |
+| co.uk | - | 0 | 0 | error |
 | uphold.com | - | 0 | 0 | pending |
 | uphodl.android | - | 0 | 0 | pending |
 | topperpay.com | - | 0 | 0 | pending |
@@ -15148,4 +15148,4 @@ Updated: 2026-12-12T09:58:33Z
 | vfsai.com | - | 0 | 0 | pending |
 
 **Total findings:** 0
-**Domains pending:** 15103
+**Domains pending:** 15099
