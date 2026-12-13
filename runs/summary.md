@@ -1,6 +1,6 @@
 # Nuclei scan summary
 
-Updated: 2026-12-13T04:27:11Z
+Updated: 2026-12-13T04:28:35Z
 
 | Domain | Subdomains | Scanned | Findings | Status |
 |---|---|---|---|---|
