@@ -8310,8 +8310,8 @@
     "status": "pending"
   },
   "co.uk": {
-    "error": "RuntimeError: crt.name lookup failed for co.uk: HTTP Error 400: Bad Request",
-    "started": 1797524988,
+    "error": "RuntimeError: crt.name lookup failed for co.uk: HTTP Error 502: Bad Gateway",
+    "started": 1797525086,
     "status": "error"
   },
   "co.za": {
