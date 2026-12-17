@@ -8310,8 +8310,8 @@
     "status": "pending"
   },
   "co.uk": {
-    "error": "RuntimeError: crt.name lookup failed for co.uk: The read operation timed out",
-    "started": 1797514290,
+    "error": "RuntimeError: crt.name lookup failed for co.uk: HTTP Error 400: Bad Request",
+    "started": 1797514449,
     "status": "error"
   },
   "co.za": {
